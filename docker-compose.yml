@@ -1,0 +1,11 @@
+services:
+  bandwidth-report:
+    build: .
+    container_name: bandwidth-report
+    ports:
+      - "3000:3000"
+    volumes:
+      # Keeps roster.json changes (add/remove agents) persistent even if
+      # the container is rebuilt or the image is updated.
+      - ./roster.json:/app/roster.json
+    restart: unless-stopped
