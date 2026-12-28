@@ -3,11 +3,12 @@ FROM node:20-alpine
 WORKDIR /app
 
 # Install dependencies first (cached layer, only reinstalls if package*.json changes)
-COPY package*.json ./
-RUN npm install --production --no-audit --no-fund
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --no-audit --no-fund
 
 # Copy the rest of the app
-COPY . .
+COPY server.js report-lib.js ./
+COPY roster.example.json ./roster.json
 
 EXPOSE 3000
 

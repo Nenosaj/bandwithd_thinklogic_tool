@@ -20,7 +20,10 @@ original method).
    - "Start Docker Desktop when you log in"
 3. Open Command Prompt in this folder:
        cd path\to\bandwidth-webapp
-4. Build and start the container:
+4. On a fresh checkout, initialize the local roster:
+       copy roster.example.json roster.json
+   Keep an existing roster and store production rosters outside source control.
+5. Build and start the container:
        docker compose up -d --build
 
 That's it. Docker will now:

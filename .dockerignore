@@ -1,4 +1,7 @@
-node_modules
-npm-debug.log
-*.log
-.git
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!server.js
+!report-lib.js
+!roster.example.json
